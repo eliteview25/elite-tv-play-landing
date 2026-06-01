@@ -36,7 +36,7 @@ const PricingSection = () => {
               <div className="mb-6">
                 <span className="text-sm text-muted-foreground">A partir de</span>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold">R$ 19,90</span>
+                  <span className="text-4xl font-extrabold">R$ 30,00</span>
                   <span className="text-muted-foreground">/ mês</span>
                 </div>
               </div>
