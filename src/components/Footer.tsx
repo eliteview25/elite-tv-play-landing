@@ -1,6 +1,6 @@
 import { Play, MessageCircle } from "lucide-react";
 
-const WHATSAPP_LINK = "https://wa.me/message/YYXADUJ7LY5UP1";
+const WHATSAPP_LINK = "https://wa.me/message/RI377PYDACHYJ1";
 
 const Footer = () => {
   return (

@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Check, Users, Star, Zap } from "lucide-react";
 
-const WHATSAPP_LINK = "https://wa.me/message/YYXADUJ7LY5UP1";
+const WHATSAPP_LINK = "https://wa.me/message/RI377PYDACHYJ1";
 
 const PricingSection = () => {
   return (
-    <section className="py-20 px-4 relative">
+    <section id="planos" className="py-24 px-4 relative">
       {/* Background glow */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />

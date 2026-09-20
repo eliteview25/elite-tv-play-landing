@@ -35,7 +35,7 @@ const faqs = [
 
 const FAQSection = () => {
   return (
-    <section className="py-20 px-4 relative">
+    <section id="duvidas" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-3xl">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-4">

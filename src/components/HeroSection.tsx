@@ -1,60 +1,18 @@
 import { Button } from "@/components/ui/button";
-import { MessageCircle, Play } from "lucide-react";
+import { WHATSAPP_LINK } from "@/lib/site";
+import { ArrowRight, Check, MessageCircle, MonitorPlay, Play, Radio, ShieldCheck, Sparkles } from "lucide-react";
 
-const WHATSAPP_LINK = "https://wa.me/message/YYXADUJ7LY5UP1";
-
-const HeroSection = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden gradient-bg">
-      {/* Background effects */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '-3s' }} />
-      </div>
-
-      <div className="container mx-auto px-4 py-20 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="animate-fade-up">
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 text-primary text-sm font-medium mb-6">
-              <Play className="w-4 h-4" />
-              Streaming Premium
-            </span>
-          </div>
-
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight animate-fade-up-delay-1">
-            Streaming Premium com{" "}
-            <span className="text-gradient">Milhares de Canais</span>,{" "}
-            Filmes e Séries
-          </h1>
-
-          <p className="text-xl md:text-2xl text-muted-foreground mb-4 animate-fade-up-delay-2">
-            Assista Tudo em Alta Qualidade por um Preço que Cabe no Seu Bolso
-          </p>
-
-          <p className="text-lg text-muted-foreground/80 mb-10 max-w-2xl mx-auto animate-fade-up-delay-3">
-            Tenha acesso a canais ao vivo, filmes, séries, esportes e conteúdos infantis em um único aplicativo. Compatível com Smart TV, TV Box, celular e computador.
-          </p>
-
-          <div className="animate-fade-up-delay-3">
-            <Button
-              variant="whatsappLarge"
-              size="xl"
-              className="group"
-              asChild
-            >
-              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="w-6 h-6 group-hover:animate-pulse" />
-                Assinar Agora pelo WhatsApp
-              </a>
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+const HeroSection = () => (
+  <header className="relative min-h-screen overflow-hidden hero-grid">
+    <nav className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-5 py-6 lg:px-8">
+      <a href="#inicio" className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/20"><Play className="h-5 w-5 fill-white text-white" /></span><span className="text-lg font-extrabold">ELITE <span className="text-primary">TV PLAY</span></span></a>
+      <div className="hidden items-center gap-8 text-sm font-medium text-white/70 md:flex"><a href="#beneficios">Benefícios</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
+      <Button variant="whatsapp" asChild className="hidden sm:inline-flex"><a href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle /> Falar agora</a></Button>
+    </nav>
+    <section id="inicio" className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-14 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:pt-24">
+      <div><div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary"><Sparkles className="h-4 w-4" /> Entretenimento sem limites</div><h1 className="max-w-3xl text-4xl font-black leading-[1.06] tracking-[-.045em] sm:text-5xl lg:text-7xl">Sua TV virou o melhor lugar da casa.</h1><p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">Canais ao vivo, filmes, séries e esportes em uma experiência rápida, simples e com suporte de verdade.</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Button variant="whatsappLarge" size="xl" asChild><a href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle /> Quero assinar agora <ArrowRight /></a></Button><Button variant="outline" size="xl" asChild className="border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"><a href="#como-funciona"><Play /> Ver como funciona</a></Button></div><div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/60"><span className="flex items-center gap-2"><Check className="text-primary" /> Sem fidelidade</span><span className="flex items-center gap-2"><Check className="text-primary" /> Ativação rápida</span><span className="flex items-center gap-2"><Check className="text-primary" /> Suporte no WhatsApp</span></div></div>
+      <div className="relative mx-auto w-full max-w-xl"><div className="absolute -inset-10 rounded-full bg-primary/15 blur-3xl"/><div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#101827]/90 p-3 shadow-2xl shadow-black/50"><div className="flex items-center justify-between border-b border-white/10 px-3 pb-3"><div className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-red-400"/><i className="h-2.5 w-2.5 rounded-full bg-amber-400"/><i className="h-2.5 w-2.5 rounded-full bg-emerald-400"/></div><span className="text-xs font-semibold text-white/40">ELITE TV PLAY</span></div><div className="relative aspect-video overflow-hidden rounded-2xl bg-gradient-to-br from-[#17324a] via-[#121a2a] to-[#0b0f18] p-6 sm:p-8"><div className="relative flex h-full flex-col justify-between"><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-primary"><Radio className="h-4 w-4 animate-pulse"/> ao vivo agora</div><div><p className="text-2xl font-black sm:text-4xl">Tudo o que você ama.</p><p className="mt-2 text-sm text-white/55">Em uma única assinatura.</p></div><div className="grid grid-cols-3 gap-2"><span className="media-chip">Canais</span><span className="media-chip">Filmes</span><span className="media-chip">Esportes</span></div></div></div></div><div className="absolute -bottom-7 -left-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111a28] p-4 shadow-xl sm:-left-8"><span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/15"><MonitorPlay className="text-accent"/></span><div><b className="block text-sm">Em todos os aparelhos</b><small className="text-white/45">TV, celular, TV Box e PC</small></div></div><div className="absolute -right-3 -top-7 hidden items-center gap-3 rounded-2xl border border-white/10 bg-[#111a28] p-4 shadow-xl sm:flex"><ShieldCheck className="text-primary"/><div><b className="block text-sm">Suporte rápido</b><small className="text-white/45">Atendimento humano</small></div></div></div>
     </section>
-  );
-};
-
+  </header>
+);
 export default HeroSection;
