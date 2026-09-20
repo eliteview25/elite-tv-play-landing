@@ -1,38 +1,26 @@
-import { Play } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
+import { VIDEO_ID, VIDEO_URL } from "@/lib/site";
 
 const VideoSection = () => {
+  const [playing, setPlaying] = useState(false);
   return (
-    <section id="como-funciona" className="section-shell py-24 px-4 relative">
-      <div className="container mx-auto max-w-4xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Veja como funciona o{" "}
-            <span className="text-gradient">Elite TV Play</span> na prática
-          </h2>
-          <p className="text-muted-foreground">
-            Descubra a experiência completa de streaming
-          </p>
-        </div>
-
-        <div className="relative group">
-          {/* Glow effect */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-2xl blur-lg opacity-30 group-hover:opacity-50 transition-opacity duration-500" />
-          
-          <div className="relative bg-card rounded-2xl overflow-hidden card-glow">
-            <div className="aspect-[9/16] md:aspect-video max-w-md mx-auto md:max-w-full">
-              <iframe
-                src="https://www.youtube.com/embed/bqwQQMQFuVM"
-                title="Elite TV Play - Como Funciona"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full"
-              />
-            </div>
-          </div>
+    <section id="como-funciona" className="section video-section" aria-labelledby="video-title">
+      <div className="wrap video-layout">
+        <div className="video-intro"><p className="eyebrow">CONHEÇA A EXPERIÊNCIA</p><h2 id="video-title">Veja antes.<br /><span className="text-soft">Imagine na sua tela.</span></h2><p>Conheça o Elite TV Play na prática e descubra uma nova forma de aproveitar seu tempo livre.</p><a href={`https://www.youtube.com/watch?v=${VIDEO_ID}`} className="text-link" target="_blank" rel="noopener noreferrer">Assistir no YouTube <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+        <div className="video-player" aria-label="Demonstração do Elite TV Play">
+          {playing ? (
+            <iframe src={`${VIDEO_URL}?autoplay=1&playsinline=1&rel=0`} title="Elite TV Play - Como Funciona" width="800" height="450" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+          ) : (
+            <button className="video-poster" onClick={() => setPlaying(true)} type="button">
+              <span className="sr-only">Reproduzir o vídeo. </span>
+              <img src="/images/video-poster.webp" width="480" height="360" alt="" loading="lazy" decoding="async" />
+              <span className="poster-shade" /><span className="poster-top">ELITE TV PLAY<span>APRESENTAÇÃO</span></span><span className="play-circle"><Play size={26} fill="currentColor" aria-hidden="true" /></span><span className="poster-bottom">A experiência começa com um play.</span>
+            </button>
+          )}
         </div>
       </div>
     </section>
   );
 };
-
 export default VideoSection;

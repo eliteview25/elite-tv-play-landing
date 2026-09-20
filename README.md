@@ -1,73 +1,92 @@
-# Welcome to your Lovable project
+# Elite TV Play — Cinematic V3
 
-## Project info
+Landing page mobile first com foco em conversas pelo WhatsApp. Não exibe preços nem tabelas de planos. Projeto React + TypeScript + Vite.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Atualizar a pasta que já está conectada ao GitHub
 
-## How can I edit this code?
+1. Extraia o ZIP em uma pasta separada.
+2. Abra sua pasta original `elite-tv-play-landing` no VS Code.
+3. Copie o **conteúdo** da pasta `elite-tv-play-landing` do ZIP para a pasta original e aceite substituir os arquivos. Preserve a pasta `.git` que já existe no computador. Não crie uma pasta `elite-tv-play-landing` dentro da outra.
+4. No terminal da pasta original, confirme: `git status`.
+5. Instale e confira a página:
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```powershell
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Abra o endereço exibido pelo Vite. Para encerrar, pressione `Ctrl+C`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+6. Gere a versão de produção; só prossiga se terminar com sucesso:
 
-**Use GitHub Codespaces**
+```powershell
+npm run build
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+7. Revise e envie os arquivos:
 
-## What technologies are used for this project?
+```powershell
+git status
+git add .
+git commit -m "Novo design mobile com foco no WhatsApp"
+git push origin main
+```
 
-This project is built with:
+Se o terminal responder `not a git repository`, essa é a pasta extraída do ZIP. Abra a pasta original clonada do GitHub. O ZIP é um pacote de atualização e não transporta o histórico `.git`.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Configuração
 
-## How can I deploy this project?
+- WhatsApp e vídeo: `src/lib/site.ts`.
+- WhatsApp atual: `https://wa.me/message/RI377PYDACHYJ1`.
+- Vídeo original preservado: `bqwQQMQFuVM`.
+- Aparência e responsividade: `src/index.css`.
+- Texto das seções: `src/components/`.
+- Construção: `npm run build`. Pasta publicada: `dist`.
+- Prévia da construção: `npm run preview`.
+- Revisão estática: `npm run lint`.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+O vídeo carrega após um clique. A capa e o player usam o vídeo original do YouTube, com seus controles e opção de tela cheia. Há um link alternativo para abrir no YouTube.
 
-## Can I connect a custom domain to my Lovable project?
+A seleção de dispositivo muda a orientação exibida. Todos os contatos abrem o link comercial de WhatsApp, sem enviar mensagens automaticamente. Catálogo, compatibilidade e condições são confirmados no atendimento.
 
-Yes, you can!
+## Otimizações
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- Imagens locais em WebP e tamanhos responsivos para a abertura.
+- Imagens abaixo da abertura com carregamento adiado.
+- Fonte local, sem conexão com Google Fonts durante o uso.
+- Player YouTube fora do carregamento inicial.
+- Sem vídeo automático, carrossel automático ou animações contínuas.
+- Sem provedor de consultas, biblioteca de rotas ou notificações na construção da landing page.
+- Botões de contato com pelo menos 52 px de altura.
+- Barra fixa no celular com margem para a área segura do aparelho e espaço reservado no rodapé.
+- Navegação por teclado, link de pular conteúdo, menu com Escape, perguntas em elementos nativos e preferência por movimento reduzido.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+As dependências originais não utilizadas continuam no projeto para preservar os componentes auxiliares. Elas não são importadas pela página e não entram no bundle por esse motivo.
+
+## Referências consultadas
+
+- Apple TV Brasil: https://www.apple.com/br/apple-tv/
+- Netflix Brasil: https://www.netflix.com/br/
+- Google web.dev, carregamento de embeds: https://web.dev/articles/embed-best-practices
+- Google web.dev, Core Web Vitals: https://web.dev/articles/vitals
+
+Essas páginas orientaram a hierarquia, a apresentação por categorias e o tratamento do vídeo. A identidade e as imagens são originais; não há vínculo com esses serviços.
+
+## Imagens
+
+Artes originais criadas com a ferramenta integrada de geração de imagens: paisagem cinematográfica com montanhas e planeta ao pôr do sol; estádio e bola de futebol; aventura familiar com criatura fictícia em uma floresta. Prompts pediram luz cinematográfica, ausência de texto, marcas e personagens existentes. Os arquivos de produção estão em `public/images/`, comprimidos em WebP. São ilustrações de categorias, não títulos anunciados no catálogo.
+
+## Fonte
+
+Manrope, distribuída sob SIL Open Font License. Consulte `public/fonts/OFL.txt`.
+
+## Validação desta entrega
+
+- Construção de produção e verificação de TypeScript concluídas.
+- Layout e interações verificados em navegador nas larguras de 320, 360, 390, 430, 768, 1024, 1440 e 1920 px, sem rolagem lateral.
+- Conferidos: menu, perguntas, seleção de aparelhos, destinos do WhatsApp e ausência de preços.
+- Nenhuma conexão externa durante a abertura da página; o player externo só é solicitado ao tocar para reproduzir.
+- Verificação automática de acessibilidade com axe sem violações nas regras WCAG A/AA aplicadas. Isso não substitui uma avaliação humana completa.
+- O endereço do vídeo e a abertura do player foram verificados. A reprodução pelo YouTube deve ser confirmada no endereço publicado.
+
+O desempenho real depende da hospedagem, da conexão e do aparelho. Não foi atribuída uma pontuação de desempenho ao site publicado.

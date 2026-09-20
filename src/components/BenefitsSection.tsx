@@ -1,91 +1,31 @@
-import { 
-  Tv, 
-  Film, 
-  Trophy, 
-  Baby, 
-  MonitorPlay, 
-  Smartphone, 
-  MessageCircle,
-  CheckCircle2
-} from "lucide-react";
-
-const benefits = [
-  {
-    icon: Tv,
-    title: "Milhares de Canais",
-    description: "Canais nacionais e internacionais ao vivo"
-  },
-  {
-    icon: Film,
-    title: "Filmes e Séries",
-    description: "Conteúdo atualizado diariamente"
-  },
-  {
-    icon: Trophy,
-    title: "Esportes ao Vivo",
-    description: "Futebol, campeonatos e lutas"
-  },
-  {
-    icon: Baby,
-    title: "Conteúdo Infantil",
-    description: "Programação familiar e segura"
-  },
-  {
-    icon: MonitorPlay,
-    title: "Alta Qualidade",
-    description: "HD, Full HD e 4K disponíveis"
-  },
-  {
-    icon: Smartphone,
-    title: "Multi-dispositivos",
-    description: "Smart TV, Android, iOS, TV Box e PC"
-  },
-  {
-    icon: MessageCircle,
-    title: "Suporte Rápido",
-    description: "Atendimento direto pelo WhatsApp"
-  }
+import { ArrowUpRight, Radio } from "lucide-react";
+import { WHATSAPP_LINK } from "@/lib/site";
+const categories = [
+  { title: "Filmes & séries", subtitle: "Mais uma história. Só mais um episódio.", tag: "PARA SE ENVOLVER", image: "cinema-640.webp", className: "cinema-card" },
+  { title: "Esportes ao vivo", subtitle: "A emoção de acompanhar cada lance.", tag: "PARA TORCER", image: "sports-720.webp", className: "sport-card" },
+  { title: "Para toda a família", subtitle: "Diversão para os pequenos e os grandes.", tag: "PARA COMPARTILHAR", image: "family-720.webp", className: "family-card" },
 ];
-
-const BenefitsSection = () => {
-  return (
-    <section id="beneficios" className="py-24 px-4 relative">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Por que escolher o{" "}
-            <span className="text-gradient">Elite TV Play</span>?
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Tudo que você precisa em um único lugar
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((benefit, index) => (
-            <div
-              key={benefit.title}
-              className="group relative p-6 rounded-2xl bg-card border border-border/50 hover:border-accent/50 transition-all duration-300 card-glow hover:scale-105"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                  <benefit.icon className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-1 flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-primary" />
-                    {benefit.title}
-                  </h3>
-                  <p className="text-muted-foreground">{benefit.description}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+const BenefitsSection = () => (
+  <section id="conteudo" className="section content-section" aria-labelledby="content-title">
+    <div className="wrap">
+      <div className="section-heading">
+        <div><p className="eyebrow">UM PLAY, MUITAS POSSIBILIDADES</p><h2 id="content-title">Qual é o seu<br /><span className="text-soft">clima de hoje?</span></h2></div>
+        <p>Da maratona no sofá à torcida com os amigos.<br />Encontre o entretenimento que combina com você.</p>
       </div>
-    </section>
-  );
-};
-
+      <div className="category-grid">
+        {categories.map(({ title, subtitle, tag, image, className }) => (
+          <a className={`category-card ${className}`} key={title} href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" data-cta={`categoria-${className}`}>
+            <img src={`/images/${image}`} width="720" height="480" alt="" loading="lazy" decoding="async" />
+            <div className="category-shade" />
+            <span className="category-tag">{tag}</span>
+            <span className="category-copy"><strong>{title}</strong><span>{subtitle}</span></span>
+            <span className="sr-only"> Consultar catálogo no WhatsApp.</span>
+            <span className="category-arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
+          </a>
+        ))}
+      </div>
+      <div className="live-row"><div><Radio size={20} aria-hidden="true" /><span>E tem mais: <strong>canais ao vivo</strong> para acompanhar o seu dia.</span></div><a className="text-link" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" data-cta="catalogo">Consultar catálogo <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+    </div>
+  </section>
+);
 export default BenefitsSection;
