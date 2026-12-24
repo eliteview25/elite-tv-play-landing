@@ -61,7 +61,7 @@ A seleção de dispositivo muda a orientação exibida. Todos os contatos abrem 
 - Barra fixa no celular com margem para a área segura do aparelho e espaço reservado no rodapé.
 - Navegação por teclado, link de pular conteúdo, menu com Escape, perguntas em elementos nativos e preferência por movimento reduzido.
 
-As dependências originais não utilizadas continuam no projeto para preservar os componentes auxiliares. Elas não são importadas pela página e não entram no bundle por esse motivo.
+Componentes e dependências sem uso foram removidos. O projeto utiliza npm (package-lock.json) e Node 22; a versão anterior está preservada no histórico.
 
 ## Referências consultadas
 

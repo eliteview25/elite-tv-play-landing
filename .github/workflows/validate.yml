@@ -23,7 +23,5 @@ jobs:
         run: npx --no-install tsc -p tsconfig.app.json --noEmit
       - name: ESLint
         run: npm run lint
-        continue-on-error: true
       - name: Auditoria das dependências
         run: npm audit --audit-level=high
-        continue-on-error: true
