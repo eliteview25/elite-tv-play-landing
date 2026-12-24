@@ -430,3 +430,10 @@ h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible {
   .poster-top { gap: 6px; }
   .poster-top > span { text-align: right; }
 }
+
+/* Shared navigation and institutional contact. */
+.site-header .desktop-nav a[href="/suporte"] { color:#ffc09c; }
+.footer-email { display:inline-flex; align-items:center; min-height:44px; font-size:13px; color:#b5b6bd; overflow-wrap:anywhere; }
+.footer-email:hover { color:var(--accent); }
+.footer-bottom>div { min-width:0; max-width:100%; }
+@media (min-width:901px) and (max-width:1100px) { .desktop-nav { gap:14px; } }

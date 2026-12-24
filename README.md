@@ -61,7 +61,7 @@ A seleção de dispositivo muda a orientação exibida. Todos os contatos abrem 
 - Barra fixa no celular com margem para a área segura do aparelho e espaço reservado no rodapé.
 - Navegação por teclado, link de pular conteúdo, menu com Escape, perguntas em elementos nativos e preferência por movimento reduzido.
 
-As dependências originais não utilizadas continuam no projeto para preservar os componentes auxiliares. Elas não são importadas pela página e não entram no bundle por esse motivo.
+Componentes e dependências sem uso foram removidos. O projeto utiliza npm (package-lock.json) e Node 22; a versão anterior está preservada no histórico.
 
 ## Referências consultadas
 
@@ -90,3 +90,12 @@ Manrope, distribuída sob SIL Open Font License. Consulte `public/fonts/OFL.txt`
 - O endereço do vídeo e a abertura do player foram verificados. A reprodução pelo YouTube deve ser confirmada no endereço publicado.
 
 O desempenho real depende da hospedagem, da conexão e do aparelho. Não foi atribuída uma pontuação de desempenho ao site publicado.
+
+## Central de suporte
+
+- A rota `/suporte` oferece busca de orientações por assunto, guias gerais por dispositivo, checklist e resumo de diagnóstico copiável.
+- A rota usa uma regra de reescrita específica em `public/_redirects`; as demais rotas e a página inicial continuam como antes.
+- O resumo e as seleções são processados apenas no navegador, sem formulários de envio ou armazenamento.
+- Os canais de atendimento são o WhatsApp já configurado e o e-mail institucional fornecido.
+- Não há monitoramento em tempo real, consulta de cadastro, pagamentos ou integração com TopGestor nesta versão. Uma futura integração requer API oficial, autenticação, documentação e credenciais apenas no servidor.
+- A seção de privacidade explica o funcionamento técnico desta central; não substitui uma política jurídica completa da empresa.
