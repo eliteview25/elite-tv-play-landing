@@ -22,24 +22,48 @@ const SiteHeader = () => {
     const onPointerDown = (event: PointerEvent) => {
       if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false);
     };
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const onViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onViewportChange);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    return () => { document.removeEventListener("keydown", onKeyDown); document.removeEventListener("pointerdown", onPointerDown); };
+    return () => {
+      desktop.removeEventListener("change", onViewportChange);
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
+  const navigateToSection = (href: string) => {
+    setOpen(false);
+    // Keep keyboard focus with the destination instead of the now hidden menu.
+    requestAnimationFrame(() => {
+      const section = document.getElementById(href.slice(1));
+      const target = section?.querySelector<HTMLElement>("h1, h2") ?? section;
+      if (!target) return;
+      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    });
+  };
   return (
-    <header className="site-header" ref={header}>
+    <header className="site-header" ref={header} onBlur={(event) => {
+      if (open && event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
+        setOpen(false);
+      }
+    }}>
       <div className="wrap header-inner">
         <Brand />
         <nav className="desktop-nav" aria-label="Menu principal">
           {links.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <WhatsAppLink className="cta-small cta-outline header-contact" location="cabecalho" icon={false}>Fale com a gente</WhatsAppLink>
-        <button ref={menuButton} className="menu-toggle" type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <X size={23} /> : <Menu size={23} />}
+        <button ref={menuButton} className="menu-toggle" type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+          {open ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
         </button>
       </div>
       <nav id="mobile-nav" className="mobile-nav" aria-label="Menu para celular" hidden={!open}>
-        {links.map(({ href, label }) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+        {links.map(({ href, label }) => <a key={href} href={href} onClick={() => navigateToSection(href)}>{label}</a>)}
         <WhatsAppLink location="menu-celular">Conversar no WhatsApp</WhatsAppLink>
       </nav>
     </header>
