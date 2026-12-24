@@ -8,7 +8,6 @@ const links = [
   { href: "#como-funciona", label: "Como funciona" },
   { href: "#dispositivos", label: "Dispositivos" },
   { href: "#duvidas", label: "Dúvidas" },
-  { href: "/suporte", label: "Suporte" },
 ];
 
 const SiteHeader = () => {
@@ -64,7 +63,7 @@ const SiteHeader = () => {
         </button>
       </div>
       <nav id="mobile-nav" className="mobile-nav" aria-label="Menu para celular" hidden={!open}>
-        {links.map(({ href, label }) => <a key={href} href={href} onClick={() => href.startsWith("#") ? navigateToSection(href) : setOpen(false)}>{label}</a>)}
+        {links.map(({ href, label }) => <a key={href} href={href} onClick={() => navigateToSection(href)}>{label}</a>)}
         <WhatsAppLink location="menu-celular">Conversar no WhatsApp</WhatsAppLink>
       </nav>
     </header>

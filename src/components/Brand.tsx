@@ -1,5 +1,5 @@
-const Brand = ({ href = "#inicio" }: { href?: string }) => (
-  <a className="brand" href={href}>
+const Brand = () => (
+  <a className="brand" href="#inicio">
     <svg className="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <rect x="1" y="1" width="38" height="38" rx="12" stroke="currentColor" strokeWidth="1.5" />
       <path d="M16 11.5L29 20L16 28.5V11.5Z" fill="currentColor" />
