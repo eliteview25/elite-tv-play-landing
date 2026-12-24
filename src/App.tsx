@@ -1,6 +1,11 @@
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import SupportPage from "./pages/SupportPage";
 
-// This is a single-page landing page. No router or data client is needed.
-const App = () => window.location.pathname === "/" || window.location.pathname === "/index.html" ? <Index /> : <NotFound />;
+const App = () => {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/" || path === "/index.html") return <Index />;
+  if (path === "/suporte") return <SupportPage />;
+  return <NotFound />;
+};
 export default App;
