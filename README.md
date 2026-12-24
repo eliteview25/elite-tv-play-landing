@@ -1,4 +1,4 @@
-# Elite TV Play — Cinematic V3
+# Elite TV Play — Landing Premium V4
 
 Landing page mobile first com foco em conversas pelo WhatsApp. Não exibe preços nem tabelas de planos. Projeto React + TypeScript + Vite.
 
@@ -94,3 +94,7 @@ O desempenho real depende da hospedagem, da conexão e do aparelho. Não foi atr
 ## Validação automática
 
 O GitHub Actions executa npm ci, build, verificação TypeScript, ESLint e npm audit em pull requests e atualizações de main.
+
+## Layout Premium V4
+
+A abertura apresenta a oferta de forma direta, com CTA para consulta de planos. O conteúdo, a compatibilidade, os passos de contratação, a demonstração e as perguntas frequentes formam uma sequência de decisão. Os preços continuam ocultos e os CTAs comerciais usam apenas o WhatsApp configurado. Mantidas as imagens ilustrativas originais, sem inclusão de títulos, logotipos de terceiros, depoimentos ou garantias não confirmadas. A demonstração de vídeo permanece sob demanda.

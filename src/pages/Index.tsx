@@ -8,8 +8,21 @@ import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import WhatsAppLink from "@/components/WhatsAppLink";
-
 const Index = () => (
-  <><a className="skip-link" href="#principal">Pular para o conteúdo</a><SiteHeader /><main id="principal" tabIndex={-1}><HeroSection /><BenefitsSection /><VideoSection /><DevicesSection /><PricingSection /><FAQSection /><CTASection /></main><Footer /><aside className="mobile-cta" aria-label="Contato rápido"><WhatsAppLink location="barra-celular">Conhecer no WhatsApp</WhatsAppLink></aside></>
+  <>
+    <a className="skip-link" href="#principal">Pular para o conteúdo</a>
+    <SiteHeader />
+    <main id="principal" tabIndex={-1}>
+      <HeroSection />
+      <BenefitsSection />
+      <DevicesSection />
+      <PricingSection />
+      <VideoSection />
+      <FAQSection />
+      <CTASection />
+    </main>
+    <Footer />
+    <aside className="mobile-cta" aria-label="Contato rápido"><WhatsAppLink location="barra-celular">Consultar planos no WhatsApp</WhatsAppLink></aside>
+  </>
 );
 export default Index;

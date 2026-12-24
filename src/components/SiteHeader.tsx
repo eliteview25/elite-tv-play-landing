@@ -4,9 +4,9 @@ import Brand from "./Brand";
 import WhatsAppLink from "./WhatsAppLink";
 
 const links = [
-  { href: "#conteudo", label: "O que assistir" },
-  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#conteudo", label: "Conteúdo" },
   { href: "#dispositivos", label: "Dispositivos" },
+  { href: "#comece", label: "Como contratar" },
   { href: "#duvidas", label: "Dúvidas" },
 ];
 
@@ -57,14 +57,14 @@ const SiteHeader = () => {
         <nav className="desktop-nav" aria-label="Menu principal">
           {links.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
         </nav>
-        <WhatsAppLink className="cta-small cta-outline header-contact" location="cabecalho" icon={false}>Fale com a gente</WhatsAppLink>
+        <WhatsAppLink className="cta-small header-contact" location="cabecalho" icon={false}>Consultar planos</WhatsAppLink>
         <button ref={menuButton} className="menu-toggle" type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen(value => !value)}>
           {open ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
         </button>
       </div>
       <nav id="mobile-nav" className="mobile-nav" aria-label="Menu para celular" hidden={!open}>
         {links.map(({ href, label }) => <a key={href} href={href} onClick={() => navigateToSection(href)}>{label}</a>)}
-        <WhatsAppLink location="menu-celular">Conversar no WhatsApp</WhatsAppLink>
+        <WhatsAppLink location="menu-celular">Consultar planos no WhatsApp</WhatsAppLink>
       </nav>
     </header>
   );
