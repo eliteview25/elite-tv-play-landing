@@ -416,3 +416,17 @@ h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible {
   .device-option.is-selected { outline: 2px solid Highlight; outline-offset: -3px; }
   :focus-visible { outline-color: Highlight; }
 }
+
+/* Minimum readable sizes for secondary text across breakpoints. */
+.eyebrow, .hero .eyebrow, .hero-reassurance, .category-tag,
+.category-copy > span, .poster-top, .poster-top > span, .poster-bottom,
+.device-note, .closing-section .eyebrow, .closing-note,
+.footer-bottom p { font-size: max(12px, .75rem); }
+.desktop-nav a, .footer-top > div, .device-option { font-size: max(12px, .75rem); }
+@media (max-width: 600px) {
+  .hero-reassurance { flex-wrap: wrap; gap: 8px 14px; }
+  .category-copy > span { line-height: 1.5; }
+  .footer-bottom p { overflow-wrap: anywhere; }
+  .poster-top { gap: 6px; }
+  .poster-top > span { text-align: right; }
+}
